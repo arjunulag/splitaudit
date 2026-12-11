@@ -1,0 +1,229 @@
+{
+  "settings": {
+    "test_frac": 0.2,
+    "leak_threshold_tanimoto": 0.5,
+    "series_butina_distance_cutoff": {
+      "lipophilicity": 0.4,
+      "esol": 0.5
+    },
+    "min_series_size": 10,
+    "hold_out_every_nth_series": 3,
+    "features": "count Morgan fingerprint, radius 3, 2048 bits",
+    "similarity": "ECFP4 binary Tanimoto",
+    "model": "SVR (RBF, C=10)"
+  },
+  "datasets": [
+    {
+      "name": "lipophilicity",
+      "label": "Lipophilicity (ChEMBL logD7.4)",
+      "source_url": "https://deepchemdata.s3.us-west-1.amazonaws.com/datasets/Lipophilicity.csv",
+      "n_molecules": 4200,
+      "n_scaffolds": 2444,
+      "splits": {
+        "scaffold": {
+          "n_train": 3360,
+          "n_test": 840,
+          "nearest_train_similarity_median": 0.5256578947368421,
+          "nearest_train_similarity_mean": 0.5454798914892305,
+          "leakage_fractions": {
+            "0.5": 0.5428571428571428,
+            "0.7": 0.2869047619047619,
+            "0.9": 0.05119047619047619
+          },
+          "pooled_spearman": 0.7471070182490644,
+          "n_train_after_filter": 1903,
+          "n_train_dropped_by_filter": 1457,
+          "pooled_spearman_after_filter": 0.620081584860469
+        },
+        "random": {
+          "n_train": 3360,
+          "n_test": 840,
+          "nearest_train_similarity_median": 0.7037037037037037,
+          "nearest_train_similarity_mean": 0.6499228333681737,
+          "leakage_fractions": {
+            "0.5": 0.7392857142857143,
+            "0.7": 0.5083333333333333,
+            "0.9": 0.06547619047619048
+          },
+          "pooled_spearman": 0.8184999173731087,
+          "n_train_after_filter": 1594,
+          "n_train_dropped_by_filter": 1766,
+          "pooled_spearman_after_filter": 0.629720040545489
+        },
+        "series_held_out": {
+          "n_train": 3821,
+          "n_test": 379,
+          "nearest_train_similarity_median": 0.5733333333333334,
+          "nearest_train_similarity_mean": 0.5811531499316605,
+          "leakage_fractions": {
+            "0.5": 0.7255936675461742,
+            "0.7": 0.19525065963060687,
+            "0.9": 0.0
+          },
+          "pooled_spearman": 0.8177937077449238,
+          "n_train_after_filter": 3609,
+          "n_train_dropped_by_filter": 212,
+          "pooled_spearman_after_filter": 0.7241304574666534,
+          "n_groups": 21,
+          "group_sizes": [
+            41,
+            31,
+            28,
+            26,
+            23,
+            21,
+            20,
+            19,
+            16,
+            16,
+            16,
+            15,
+            14,
+            13,
+            13,
+            12,
+            12,
+            11,
+            11,
+            11,
+            10
+          ],
+          "within_series_spearman": 0.6119948780543959,
+          "within_series_spearman_per_series": [
+            0.72437378096289,
+            0.7538469897098038,
+            0.661098234610286,
+            0.6983584539734419,
+            -0.09196541466257527,
+            0.8050683960725873,
+            0.4285714285714286,
+            0.5835893497307078,
+            0.8541973490427098,
+            0.5121806088040217,
+            0.5247633763215408,
+            0.5451297976577718,
+            0.3934065934065934,
+            0.7840447582300395,
+            0.8215964105261562,
+            0.8321678321678322,
+            0.8391608391608393,
+            0.8792733518259361,
+            0.18181818181818182,
+            0.4000000000000001,
+            0.7212121212121211
+          ],
+          "within_series_spearman_after_filter": 0.5644619393675967,
+          "within_series_spearman_per_series_after_filter": [
+            0.6904813825031154,
+            0.7220911599849745,
+            0.6687663168675718,
+            0.5714774616011857,
+            0.08009890954482363,
+            0.7121508975751054,
+            0.3759398496240601,
+            0.3624397014117027,
+            0.7304860088365241,
+            0.3321055820775357,
+            0.5676313704435823,
+            0.6452192031293627,
+            0.410989010989011,
+            0.49793719733206016,
+            0.7496721456316104,
+            0.8601398601398602,
+            0.7832167832167832,
+            0.8564942494470259,
+            0.3181818181818182,
+            0.39090909090909093,
+            0.5272727272727272
+          ],
+          "n_series_negative": 1
+        }
+      },
+      "n_series_found": 61,
+      "n_molecules_in_series": 1090,
+      "runtime_seconds": 67.7
+    },
+    {
+      "name": "esol",
+      "label": "ESOL (measured aqueous solubility)",
+      "source_url": "https://deepchemdata.s3.us-west-1.amazonaws.com/datasets/delaney-processed.csv",
+      "n_molecules": 1128,
+      "n_scaffolds": 269,
+      "splits": {
+        "scaffold": {
+          "n_train": 902,
+          "n_test": 226,
+          "nearest_train_similarity_median": 0.3678839957035446,
+          "nearest_train_similarity_mean": 0.38736227085748776,
+          "leakage_fractions": {
+            "0.5": 0.19911504424778761,
+            "0.7": 0.05309734513274336,
+            "0.9": 0.022123893805309734
+          },
+          "pooled_spearman": 0.8299788961563198,
+          "n_train_after_filter": 820,
+          "n_train_dropped_by_filter": 82,
+          "pooled_spearman_after_filter": 0.8161870653197253
+        },
+        "random": {
+          "n_train": 902,
+          "n_test": 226,
+          "nearest_train_similarity_median": 0.5555555555555556,
+          "nearest_train_similarity_mean": 0.562923149467209,
+          "leakage_fractions": {
+            "0.5": 0.6548672566371682,
+            "0.7": 0.22123893805309736,
+            "0.9": 0.061946902654867256
+          },
+          "pooled_spearman": 0.9464779200411684,
+          "n_train_after_filter": 567,
+          "n_train_dropped_by_filter": 335,
+          "pooled_spearman_after_filter": 0.9148792229736484
+        },
+        "series_held_out": {
+          "n_train": 1044,
+          "n_test": 84,
+          "nearest_train_similarity_median": 0.5166852057842046,
+          "nearest_train_similarity_mean": 0.5467131039365933,
+          "leakage_fractions": {
+            "0.5": 0.8214285714285714,
+            "0.7": 0.07142857142857142,
+            "0.9": 0.0
+          },
+          "pooled_spearman": 0.952028997294868,
+          "n_train_after_filter": 978,
+          "n_train_dropped_by_filter": 66,
+          "pooled_spearman_after_filter": 0.9192754738847978,
+          "n_groups": 5,
+          "group_sizes": [
+            35,
+            16,
+            12,
+            11,
+            10
+          ],
+          "within_series_spearman": 0.8564735093111068,
+          "within_series_spearman_per_series": [
+            0.9706562107983012,
+            0.7323529411764707,
+            0.9860139860139862,
+            0.790909090909091,
+            0.8024353176576852
+          ],
+          "within_series_spearman_after_filter": 0.8199271410994493,
+          "within_series_spearman_per_series_after_filter": [
+            0.9588906809704429,
+            0.5705882352941177,
+            0.9860139860139862,
+            0.8181818181818182,
+            0.7659609850368815
+          ],
+          "n_series_negative": 0
+        }
+      },
+      "n_series_found": 14,
+      "n_molecules_in_series": 202,
+      "runtime_seconds": 4.9
+    }
+  ]
+}
